@@ -10,7 +10,7 @@ interface TodoListProps{
 export default function TodoList({todos,toggleComplete}: TodoListProps){ 
 
     return(
-        <div>
+        <div className="w-full">
             {
                 todos.map((todo)=>(
                     <TodoItem 
