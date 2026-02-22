@@ -2,27 +2,45 @@
 
 import { useState } from "react";
 import AddTodo from "../../components/AddTodo";
-import { Todo } from "../../types/todo";
+import { Priority, Todo } from "../../types/todo";
+import TodoList from "../../components/TodoList";
 
 
 export default function Home() {
   const [inputText, setInputText] = useState("")
   const [todos, setTodos] =useState<Todo[]>([])
-  const [priority, setPriority] = useState(null)
+  const [priority, setPriority] = useState<Priority | undefined>(undefined)
 
-  const AddTask = (e: React.FormEvent) =>{
+
+  const AddTask = (e: React.FormEvent<HTMLFormElement>) =>{
       e.preventDefault()
-      setTodos({
-          id: Date.now(),
+      if(inputText.trim()){
+        const newTodos: Todo = {
+          id: Date.now().toString(),
           text: inputText,
-          createdAt: Date.now(),
-          priority: "low"
-      })
-      setInputText("")
+          createdAt: new Date().toISOString(),
+          priority: priority || "low",
+          completed: false
+        }
+        setTodos(prev => [...prev, newTodos])
+        setInputText("")
+      }
+      
   }
 
-  const handleChange = (e: React.FormEvent) =>{
-    setPriority(e.target.value)
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) =>{
+    // alert("Changed Something")
+    setInputText(e.target.value)
+  }
+  const handlePriorityChange = (e: React.ChangeEvent<HTMLSelectElement>) =>{
+    // alert("Changed Something")
+    setPriority(e.target.value as Priority)
+  }
+  const toggleComplete = (id: string) =>{
+    setTodos(prev =>
+      prev.map(todo => 
+      todo.id === id? {...todo, completed: !todo.completed}: todo)
+    )
   }
 
   return (
@@ -32,7 +50,10 @@ export default function Home() {
           AddTask={AddTask} 
           inputText={inputText}
           handleChange = {handleChange}
+          handlePriorityChange= {handlePriorityChange}
+          value={priority}
         />
+        <TodoList todos={todos} toggleComplete={toggleComplete}/>
       </main>
     </div>
   );

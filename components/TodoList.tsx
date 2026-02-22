@@ -1,9 +1,25 @@
 import TodoItem from "./TodoItem";
+import { Todo } from '../types/todo'
 
-export default function TodoList(){
+
+interface TodoListProps{
+    todos: Todo[],
+    toggleComplete: (id: string) => void
+}
+
+export default function TodoList({todos,toggleComplete}: TodoListProps){ 
+
     return(
         <div>
-            <TodoItem/>
+            {
+                todos.map((todo)=>(
+                    <TodoItem 
+                        key={todo.id} 
+                        todo={todo}
+                        toggleComplete={toggleComplete}
+                    />
+                ))
+            }
         </div>
     )
 }

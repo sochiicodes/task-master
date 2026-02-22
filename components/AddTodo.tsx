@@ -1,27 +1,33 @@
-"use client"
 
-import { useState } from "react"
-import { Todo } from '../types/todo'
 
 interface AddToDo{
-    AddTask: () =>{}
+    AddTask: (e: React.FormEvent<HTMLFormElement>) => void
     inputText: string
-    handleChange: () =>{}
+    handlePriorityChange: (e: React.ChangeEvent<HTMLSelectElement>) => void
+    handleChange: (e: React.ChangeEvent<HTMLInputElement>) => void
+    value: string | undefined
 }
 
 
 
-export default function AddTodo({AddTask, inputText, handleChange}: AddToDo){
+export default function AddTodo({
+    AddTask, 
+    inputText, 
+    handleChange,
+    handlePriorityChange, 
+    value
+}: AddToDo){
 
     return(
         <div>
             <form onSubmit={AddTask} className="space-x-4">
                 <input
                     value={inputText}
+                    onChange={handleChange}
                     placeholder="Type your Task"
                     className=" text-black border rounded p-2"
                 />
-                <select onChange={handleChange} className="border p-2 rounded"> 
+                <select value={value} onChange={handlePriorityChange} className="border p-2 rounded"> 
                     <option value="">Select</option>
                     <option value="high">High</option>
                     <option value="medium">Medium</option>
