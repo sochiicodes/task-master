@@ -6,6 +6,7 @@ interface AddToDo{
     handlePriorityChange: (e: React.ChangeEvent<HTMLSelectElement>) => void
     handleChange: (e: React.ChangeEvent<HTMLInputElement>) => void
     value: string | undefined
+    editing?: string | null
 }
 
 
@@ -15,7 +16,8 @@ export default function AddTodo({
     inputText, 
     handleChange,
     handlePriorityChange, 
-    value
+    value,
+    editing
 }: AddToDo){
 
     return(
@@ -36,7 +38,7 @@ export default function AddTodo({
                 <button
                     type="submit"
                     className="py-2 px-4 cursor-pointer bg-blue-900 text-white rounded"
-                >Add</button>
+                >{editing? "Update Task" : "Add"}</button>
             </form>
         </div>
     )
