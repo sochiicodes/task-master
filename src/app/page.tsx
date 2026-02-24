@@ -71,16 +71,26 @@ export default function Home() {
   }
 
   const filteredTodos= useMemo(() =>{
-        return todos.filter((todo) =>{
+      let result = [...todos]
+
+        result = result.filter((todo) =>{
         const matchesFilter =  
         filter === "All" 
         ? true
         : filter === "Active" 
         ? !todo.completed
         : todo.completed
-  
+
         return matchesFilter
       })
+
+      if(sort === "Latest"){
+        result.sort((a,b)=> new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+      }else if(sort === "Oldest"){
+        result.sort((a,b)=> new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime())
+      }
+
+      return result
     }, [todos, filter, sort])
 
   const handleSort =(e: React.ChangeEvent<HTMLSelectElement>)=>{
