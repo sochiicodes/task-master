@@ -7,3 +7,6 @@ export interface Todo{
     createdAt: string
     priority?: Priority
 }
+
+export type TaskFilter = "All" | "Active" | "Completed"
+export type SortTask = "Latest" | "Oldest"

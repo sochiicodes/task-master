@@ -1,9 +1,10 @@
 "use client"
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import AddTodo from "../../components/AddTodo";
-import { Priority, Todo } from "../../types/todo";
+import { Priority, SortTask, TaskFilter, Todo } from "../../types/todo";
 import TodoList from "../../components/TodoList";
+import FilterBar from "../../components/FilterBar";
 
 
 export default function Home() {
@@ -11,6 +12,9 @@ export default function Home() {
   const [todos, setTodos] =useState<Todo[]>([])
   const [priority, setPriority] = useState<Priority | undefined>(undefined)
   const [editingId, setEditingId] = useState<string | null>(null)
+
+  const [sort, setSort] = useState<SortTask | null>(null)
+  const [filter, setFilter] = useState<TaskFilter | "All" >("All")
 
 
   const AddTask = (e: React.FormEvent<HTMLFormElement>) =>{
@@ -62,6 +66,23 @@ export default function Home() {
     setEditingId(id)
     setPriority(todoToEdit.priority)
   }
+  const handleFilter = (filter: string)=>{
+    setFilter(filter)
+  }
+
+  const filteredTodos = () =>{
+    return todos.filter((todo) =>{
+      const matchesFilter =  
+      filter === "All" 
+      ? true
+      : filter === "Active" 
+      ? !todo.completed
+      : todo.completed
+
+      return matchesFilter
+    })
+  }
+
 
   return (
     <div className="flex min-h-screen  justify-center bg-zinc-50 font-sans ">
@@ -74,8 +95,11 @@ export default function Home() {
           value={priority}
           editing={editingId}
         />
+        <FilterBar
+          handleFilter={handleFilter}
+        />
         <TodoList 
-          todos={todos} 
+          todos={filteredTodos()} 
           toggleComplete={toggleComplete}
           handleDelete={handleDelete}
           handleEdit={handleEdit}
