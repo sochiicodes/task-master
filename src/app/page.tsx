@@ -66,22 +66,27 @@ export default function Home() {
     setEditingId(id)
     setPriority(todoToEdit.priority)
   }
-  const handleFilter = (filter: string)=>{
+  const handleFilter = (filter: TaskFilter)=>{
     setFilter(filter)
   }
 
-  const filteredTodos = () =>{
-    return todos.filter((todo) =>{
-      const matchesFilter =  
-      filter === "All" 
-      ? true
-      : filter === "Active" 
-      ? !todo.completed
-      : todo.completed
+  const filteredTodos= useMemo(() =>{
+        return todos.filter((todo) =>{
+        const matchesFilter =  
+        filter === "All" 
+        ? true
+        : filter === "Active" 
+        ? !todo.completed
+        : todo.completed
+  
+        return matchesFilter
+      })
+    }, [todos, filter, sort])
 
-      return matchesFilter
-    })
+  const handleSort =(e: React.ChangeEvent<HTMLSelectElement>)=>{
+    setSort(e.target.value as SortTask)
   }
+  console.log(sort)
 
 
   return (
@@ -97,9 +102,12 @@ export default function Home() {
         />
         <FilterBar
           handleFilter={handleFilter}
+          filter={filter}
+          handleSort={handleSort}
+          sort={sort}
         />
         <TodoList 
-          todos={filteredTodos()} 
+          todos={filteredTodos} 
           toggleComplete={toggleComplete}
           handleDelete={handleDelete}
           handleEdit={handleEdit}
