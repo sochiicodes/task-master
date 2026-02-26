@@ -16,6 +16,7 @@ export default function Home() {
 
   const [sort, setSort] = useState<SortTask | null>(null)
   const [filter, setFilter] = useState<TaskFilter | "All" >("All")
+  const [searchTerm, setSearchTerm] = useState<string>("")
 
 
   const AddTask = (e: React.FormEvent<HTMLFormElement>) =>{
@@ -81,8 +82,10 @@ export default function Home() {
         : filter === "Active" 
         ? !todo.completed
         : todo.completed
+        
+        const matchesSearch = todo.text.toLowerCase().includes(searchTerm.toLowerCase())
 
-        return matchesFilter
+        return matchesFilter && matchesSearch
       })
 
       if(sort === "Latest"){
@@ -91,14 +94,24 @@ export default function Home() {
         result.sort((a,b)=> new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime())
       }
 
+      
+
       return result
-    }, [todos, filter, sort])
+    }, [todos, filter, sort, searchTerm])
 
   const handleSort =(e: React.ChangeEvent<HTMLSelectElement>)=>{
     setSort(e.target.value as SortTask)
   }
-  console.log(sort)
+  
+  const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) =>{
+    setSearchTerm(e.target.value as string)
+  }
 
+  const handleSearch = (e: React.FormEvent<HTMLFormElement>) =>{
+    e.preventDefault()
+    if(!searchTerm.trim()) return
+  }
+  console.log(searchTerm)
 
   return (
     <div className="flex min-h-screen  justify-center bg-zinc-50 font-sans ">
@@ -117,6 +130,9 @@ export default function Home() {
           filter={filter}
           handleSort={handleSort}
           sort={sort}
+          handleSearch={handleSearch}
+          searchTerm={searchTerm}
+          handleSearchChange={handleSearchChange}
         />
         <TodoList 
           todos={filteredTodos} 
