@@ -5,6 +5,7 @@ import AddTodo from "../../components/AddTodo";
 import { Priority, SortTask, TaskFilter, Todo } from "../../types/todo";
 import TodoList from "../../components/TodoList";
 import FilterBar from "../../components/FilterBar";
+import TodoStats from "../../components/TodoStats";
 
 
 export default function Home() {
@@ -102,6 +103,7 @@ export default function Home() {
   return (
     <div className="flex min-h-screen  justify-center bg-zinc-50 font-sans ">
       <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16  sm:items-start">
+        <TodoStats/>
         <AddTodo 
           AddTask={AddTask} 
           inputText={inputText}
