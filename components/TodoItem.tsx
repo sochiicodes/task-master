@@ -12,22 +12,22 @@ export default function TodoItem({todo, toggleComplete, handleDelete, handleEdit
     
     return(
         <div className="flex justify-between w-full">
-            <div className="flex gap-5">
+            <div className="flex items-center gap-5">
                 <input
                     type="checkbox"
                     className="border w-5 cursor-pointer"
                     checked={todo.completed}
                     onChange={() => toggleComplete(todo.id)}
                 />
-                <div>
+                <div className="pr-4">
                     <h1 className={`${todo.completed? "line-through text-gray-400" : ""}`}>
                         {todo.text.charAt(0).toUpperCase() + todo.text.slice(1)}
                     </h1>
                     <p className="text-xs text-gray-500"> {new Date(todo.createdAt).toLocaleDateString()} </p>
                 </div>
             </div>
-            <div className="flex gap-6 justify-center"> 
-                <div className="bg-blue-100 py-2 px-2 rounded">
+            <div className="flex gap-6 items-center"> 
+                <div className="bg-blue-100 rounded py-1 px-2">
                     {
                     todo.priority?
                     todo.priority.charAt(0).toUpperCase() + todo.priority.slice(1): ""

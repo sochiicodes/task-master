@@ -21,13 +21,13 @@ export default function AddTodo({
 }: AddToDo){
 
     return(
-        <div>
-            <form onSubmit={AddTask} className="space-x-4">
+        <div className="w-full">
+            <form onSubmit={AddTask} className="space-x-4 flex ">
                 <input
                     value={inputText}
                     onChange={handleChange}
                     placeholder="Type your Task"
-                    className=" text-black border rounded p-2"
+                    className=" text-black border rounded p-2 w-full"
                 />
                 <select value={value} onChange={handlePriorityChange} className="border p-2 rounded"> 
                     <option value="">Select</option>
@@ -37,7 +37,7 @@ export default function AddTodo({
                 </select>
                 <button
                     type="submit"
-                    className="py-2 px-4 cursor-pointer bg-blue-900 text-white rounded"
+                    className="py-2 px-8 cursor-pointer bg-blue-900 text-white rounded"
                 >{editing? "Update Task" : "Add"}</button>
             </form>
         </div>

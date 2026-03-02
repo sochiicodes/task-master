@@ -10,7 +10,7 @@ import TodoStats from "../../components/TodoStats";
 
 export default function Home() {
   const [inputText, setInputText] = useState("")
-  const [todos, setTodos] =useState<Todo[]>([])
+  const [todos, setTodos] = useState<Todo[]>([])
   const [priority, setPriority] = useState<Priority | undefined>(undefined)
   const [editingId, setEditingId] = useState<string | null>(null)
 
@@ -126,8 +126,8 @@ export default function Home() {
   }
 
   return (
-    <div className="flex min-h-screen  justify-center bg-zinc-50 font-sans ">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16  sm:items-start">
+    <div className="flex justify-center bg-zinc-50 font-sans ">
+      <main className="flex w-full max-w-3xl flex-col gap-8 items-center justify-between py-32 px-16  sm:items-start">
         <TodoStats countTodos={countTodos}/>
 
         <AddTodo 
