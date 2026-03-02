@@ -1,7 +1,13 @@
 
+interface TodoStatProps {
+    countTodos : {
+        all: number,
+        active: number,
+        completed: number
+    }
+}
 
-
-export default function TodoStats({countTodos}){
+export default function TodoStats({countTodos}: TodoStatProps){
     return(
         <div className="flex gap-5">
             <StatBox icon="Icon">
