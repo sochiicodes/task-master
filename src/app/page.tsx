@@ -19,6 +19,7 @@ export default function Home() {
   const [searchTerm, setSearchTerm] = useState<string>("")
 
 
+
   const AddTask = (e: React.FormEvent<HTMLFormElement>) =>{
       e.preventDefault()
       if(!inputText.trim()) return 
@@ -82,7 +83,7 @@ export default function Home() {
         : filter === "Active" 
         ? !todo.completed
         : todo.completed
-        
+
         const matchesSearch = todo.text.toLowerCase().includes(searchTerm.toLowerCase())
 
         return matchesFilter && matchesSearch
@@ -94,10 +95,22 @@ export default function Home() {
         result.sort((a,b)=> new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime())
       }
 
-      
-
       return result
-    }, [todos, filter, sort, searchTerm])
+  }, [todos, filter, sort, searchTerm])
+
+  const countTodos = useMemo(() =>{
+    return todos.reduce((acc, todo)=>{
+      acc.all += 1
+
+      if(todo.completed){
+        acc.completed += 1
+      }else{
+        acc.active += 1
+      }
+
+      return acc
+    }, {all: 0, active: 0, completed: 0})
+  },[todos])
 
   const handleSort =(e: React.ChangeEvent<HTMLSelectElement>)=>{
     setSort(e.target.value as SortTask)
@@ -111,12 +124,12 @@ export default function Home() {
     e.preventDefault()
     if(!searchTerm.trim()) return
   }
-  console.log(searchTerm)
 
   return (
     <div className="flex min-h-screen  justify-center bg-zinc-50 font-sans ">
       <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16  sm:items-start">
-        <TodoStats/>
+        <TodoStats countTodos={countTodos}/>
+
         <AddTodo 
           AddTask={AddTask} 
           inputText={inputText}
